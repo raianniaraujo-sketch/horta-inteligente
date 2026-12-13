@@ -1,45 +1,191 @@
 <!DOCTYPE html>
-<html lang=" pt-br">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Horta Inteligente</title>
-        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    </head>
-    <body>
-        <header class="topo">
-            <h1>Horta Inteligente</h1>
-            <span>Monitoramento do cultivo</span>
-        </header>
-        <main class="container">
-            <section class= "Boas-vindas">
-                <h2>Olá, seja bem-vindo à sua horta.</h2>
-                <p> Acompanhe as condições do ambiente e cuide melhor das suas plantas.</p>
-            </section>
-            <section class="indicadores">
-                <h3>Temperatura</h3>
-                <p class="valor">{{ temperatura }}°C</p>
-                <span>Temperatura atual</span>
-            </section>
-            <div class="card umidade">
-                <h3>Umidade do solo</h3>
-                <p class="valor">{{ umidade }}%</p>
-                <span>Umidade atual</span>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horta Inteligente</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="topo" id="inicio">
+
+        <div class="logo">
+            <span class="icone-logo">🌱</span>
+            <div>
+                <h1>Horta Inteligente</h1>
+                <span>Monitoramento do cultivo</span>
             </div>
-            <section class="status">
-                <h3>Status da horta</h3>
-                <p>Monitoramento inciado. Dados simulados. </p>
-                <p>Última atualização: {{ horario }}</p>
-            </section>
-                <section class="histórico">
+        </div>
+
+        <span class="status-online">● Sistema ativo</span>
+
+    </header>
+
+    <!-- MENU DE NAVEGAÇÃO -->
+    <nav class="menu-navegacao">
+        <a href="/perfil"> Meu Perfil</a>
+        <a href="#inicio"> Início</a>
+        <a href="/registros"> Registros</a>
+        <a href="#monitoramento"> Monitoramento</a>
+        <a href="#alertas"> Alertas</a>
+        <a href="#sobre"> Sobre</a>
+        <a href="/dashboard"> Dashboard</a>
+      
+    </nav>
+
+    <main class="container">
+
+        <!-- BOAS-VINDAS -->
+        <section class="boas-vindas">
+            <div>
+                <span class="subtitulo">PAINEL DE CONTROLE</span>
+ <h2>
+    {% if usuario %}
+        Olá, {{ usuario['nome'].split()[0] }}! Bem-vinda à sua horta 🌿
+    {% else %}
+        Olá! Bem-vinda à sua horta 🌿
+    {% endif %}
+</h2>
+                <p>Acompanhe as condições do ambiente e cuide melhor das suas plantas.</p>
+            </div>
+        </section>
+
+        <!-- INDICADORES -->
+        <section class="indicadores" id="monitoramento">
+
+            <div class="card temperatura">
+                <div class="card-topo">
+                    <span>Temperatura</span>
+                    <span class="icone-card"></span>
+                </div>
+
+                <p class="valor" id="temperatura">
+                    {{ temperatura }}°C
+                </p>
+
+                <span class="descricao">Temperatura atual</span>
+            </div>
+
+            <div class="card umidade">
+                <div class="card-topo">
+                    <span>Umidade do solo</span>
+                    <span class="icone-card"></span>
+                </div>
+
+                <p class="valor" id="umidade">
+                    {{ umidade }}%
+                </p>
+
+                <span class="descricao">Umidade atual</span>
+            </div>
+
+        </section>
+
+        <!-- ALERTAS -->
+        <section class="alerta" id="alertas">
+
+            <div class="alerta-icone"></div>
+
+            <div>
+                <h3>Condições da horta</h3>
+
+                <p id="mensagem-alerta">
+                    Analisando as condições do cultivo...
+                </p>
+            </div>
+
+        </section>
+
+        <!-- STATUS -->
+        <section class="status">
+
+            <div>
+                <h3>Monitoramento da horta</h3>
+                <p>Seu sistema está acompanhando as condições do cultivo.</p>
+            </div>
+
+            <div class="status-info">
+                <span class="bolinha"></span>
+                <span>Monitoramento iniciado</span>
+            </div>
+
+            <p class="atualizacao">
+                Última atualização: {{ horario }}
+            </p>
+
+            <p class="aviso">
+                Dados simulados para demonstração do MVP.
+            </p>
+
+        </section>
+
+        <!-- HISTÓRICO -->
+        <section class="historico" id="historico">
+
+            <div class="secao-titulo">
+
+                <div>
                     <h3>Histórico de registros</h3>
-                    <p> Os últimos registros de temperatura, umidade serão apresentados aqui..</p>
-                </section>
-        </main>
-        <footer>
-            <p>Horta inteligente| Projeto Acadêmico </p>
-        
-        </footer>
-        
-    </body>
+                    <p>Acompanhe as informações do seu cultivo.</p>
+                </div>
+
+                <span class="icone-card">📊</span>
+
+            </div>
+
+            <div class="grafico-container">
+
+                <div class="legenda-grafico">
+                    <span class="legenda-temperatura">
+                        ● Temperatura (°C)
+                    </span>
+
+                    <span class="legenda-umidade">
+                        ● Umidade (%)
+                    </span>
+                </div>
+
+                <canvas id="grafico-historico" height="280"></canvas>
+
+                <p class="nota-grafico">
+                    Histórico das últimas 10 leituras simuladas.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SOBRE O PROJETO -->
+        <section class="sobre-projeto" id="sobre">
+
+            <h3>Sobre o projeto </h3>
+
+            <p>
+                A Horta Inteligente é um projeto acadêmico que busca
+                facilitar o acompanhamento das condições de cultivo
+                por meio do monitoramento de temperatura e umidade do solo.
+            </p>
+
+            <p>
+                O sistema apresenta indicadores, histórico de leituras
+                e alertas para auxiliar no cuidado com as plantas.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>Horta Inteligente | Projeto Acadêmico</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
 </html>

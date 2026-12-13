@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Horta Inteligente</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="topo">
+        <div class="logo">
+            <span class="icone-logo"></span>
+            <div>
+                <h1>Horta Inteligente</h1>
+                <span>Meu perfil</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="boas-vindas">
+            <div>
+                <span class="subtitulo">DADOS DO USUÁRIO</span>
+                <h2>Meu Perfil </h2>
+                <p>Cadastre suas informações para personalizar sua horta.</p>
+            </div>
+        </section>
+
+        <section class="sobre-projeto">
+
+            <form method="POST">
+
+                <label>Nome completo:</label>
+                <input type="text" name="nome"
+                    value="{{ usuario['nome'] if usuario else '' }}"
+                    required>
+
+                <br><br>
+
+                <label>Idade:</label>
+                <input type="number" name="idade"
+                    value="{{ usuario['idade'] if usuario else '' }}">
+
+                <br><br>
+
+                <label>Endereço:</label>
+                <input type="text" name="endereco"
+                    value="{{ usuario['endereco'] if usuario else '' }}">
+
+                <br><br>
+
+                <button type="submit">Salvar perfil</button>
+
+            </form>
+
+        </section>
+
+        <p><a href="/">← Voltar ao início</a></p>
+
+    </main>
+
+</body>
+</html>

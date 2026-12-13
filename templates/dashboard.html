@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Horta Inteligente</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header class="topo">
+        <div class="logo">
+            <span class="icone-logo">🌱</span>
+            <div>
+                <h1>Horta Inteligente</h1>
+                <span>Dashboard de monitoramento</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="menu-navegacao">
+        <a href="/perfil">Meu Perfil</a>
+        <a href="/">Início</a>
+        <a href="/registros">Registros</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+    <main class="container">
+
+        <section class="boas-vindas">
+            <div>
+                <span class="subtitulo">PAINEL DE ANÁLISE</span>
+                <h2>Dashboard da Horta Inteligente 🌿</h2>
+                <p>Visualize as últimas medições do cultivo.</p>
+            </div>
+        </section>
+
+        <section class="historico">
+
+            <h3>Variação da temperatura</h3>
+            <div class="grafico-container">
+                <canvas id="graficoTemperatura"></canvas>
+            </div>
+
+            <h3>Variação da umidade</h3>
+            <div class="grafico-container">
+                <canvas id="graficoUmidade"></canvas>
+            </div>
+
+        </section>
+
+        <p>
+            <a href="/">← Voltar ao início</a>
+        </p>
+
+    </main>
+
+    <script>
+        const horarios = {{ horarios | tojson }};
+        const temperaturas = {{ temperaturas | tojson }};
+        const umidades = {{ umidades | tojson }};
+
+        new Chart(document.getElementById('graficoTemperatura'), {
+            type: 'line',
+            data: {
+                labels: horarios,
+                datasets: [{
+                    label: 'Temperatura (°C)',
+                    data: temperaturas,
+                    borderColor: '#267342',
+                    backgroundColor: 'rgba(38, 115, 66, 0.15)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('graficoUmidade'), {
+            type: 'line',
+            data: {
+                labels: horarios,
+                datasets: [{
+                    label: 'Umidade (%)',
+                    data: umidades,
+                    borderColor: '#3986B7',
+                    backgroundColor: 'rgba(57, 134, 183, 0.15)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+    </script>
+
+
+</body>
+</html>
