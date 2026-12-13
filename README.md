@@ -120,11 +120,10 @@ As três telas escolhidas para representar o MVP são:
 
 As telas de prototipação devem ser anexadas ao repositório como exportações da ferramenta escolhida pelo grupo (por exemplo, Figma). As imagens ou o link do protótipo devem ser adicionados aqui:
 
-- Link do protótipo: **[Inserir link do Figma ou ferramenta escolhida]**
-
+- Link do protótipo: https://www.figma.com/design/d2QvzA13Y8d85tOhdQqSpg/Prototipa%C3%A7%C3%A3o-horta-inteligente?node-id=2-4&t=IEr4vKTsnXHbDE9k-1
 ## Repositório
 
-- GitHub: **[Inserir URL do repositório]**
+- GitHub: https://github.com/raianniaraujo-sketch/horta-inteligente
 
 ## Próximas melhorias
 
